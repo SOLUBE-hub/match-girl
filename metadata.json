@@ -1,0 +1,6 @@
+{
+  "name": "M.A.T.C.H. — 果てしない物語の幕切れ —",
+  "description": "童話『マッチ売りの少女』×製薬会社の極秘人体実験をテーマにした3幕構成の本格WebARGミステリーゲーム。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

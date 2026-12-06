@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: "Plus Jakarta Sans", "Hiragino Kaku Gothic ProN", "Meiryo", system-ui, sans-serif;
+    --font-serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+    --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #090d14;
+    color: #e2e8f0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .font-serif-editorial {
+    font-family: var(--font-serif);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes flameFlicker {
+  0% {
+    transform: scale(1) rotate(-2deg);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.06, 0.96) rotate(2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.95, 1.04) rotate(-1deg);
+    opacity: 0.88;
+  }
+}
+
+.animate-flame {
+  animation: flameFlicker 0.9s infinite alternate ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-flame {
+    animation: none;
+  }
+}

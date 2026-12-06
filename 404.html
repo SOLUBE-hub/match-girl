@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redirecting... | M.A.T.C.H.</title>
+    <script>
+      (function () {
+        var routes = [
+          '/eternal-tale/vault',
+          '/monitor/mp-04',
+          '/phosphor-girl',
+          '/yodaka-bbs',
+          '/akarin-blog',
+          '/hoshiakari',
+          '/cmsi',
+          '/search',
+        ];
+        var path = window.location.pathname;
+        var lower = path.replace(/\/+$/, '').toLowerCase();
+        for (var i = 0; i < routes.length; i++) {
+          var r = routes[i];
+          if (lower.endsWith(r)) {
+            var idx = lower.length - r.length;
+            var prefix = path.slice(0, idx) || '/';
+            if (!prefix.endsWith('/')) prefix += '/';
+            var matchedSegment = path.slice(idx).replace(/\/+$/, '');
+            window.location.replace(prefix + window.location.search + '#' + matchedSegment);
+            return;
+          }
+        }
+        window.location.replace('./');
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
